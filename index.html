@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AnykaVPNveziAI — AI Studio & VPN</title>
+<style>
+:root{--bg:#09080d;--panel:#15121d;--panel2:#1c1727;--purple:#a78bfa;--pink:#d8b4fe;--muted:#aaa2b8;--line:#30263f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#28183b 0,transparent 42%),var(--bg);color:#f7f3ff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid #ffffff12;backdrop-filter:blur(14px);position:sticky;top:0;background:#09080ddd;z-index:5}
+.logo{font-size:22px;font-weight:850;letter-spacing:.4px}.logo span{color:var(--purple)}nav{display:flex;gap:10px}button{font:inherit;cursor:pointer;border:0;color:inherit}.navbtn{background:transparent;padding:10px 16px;border-radius:12px;color:var(--muted)}.navbtn.active,.navbtn:hover{background:#a78bfa20;color:#fff}
+main{max-width:1100px;margin:auto;padding:54px 24px 80px}.hero{text-align:center;padding:38px 0 48px}.eyebrow{display:inline-block;color:#d8b4fe;border:1px solid #a78bfa55;background:#a78bfa14;padding:7px 13px;border-radius:30px;font-size:12px;letter-spacing:1.7px;text-transform:uppercase}
+h1{font-size:clamp(42px,8vw,76px);line-height:1.02;margin:22px 0 14px;letter-spacing:-3px}.gradient{background:linear-gradient(100deg,#fff 15%,#c4a6ff 55%,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{max-width:610px;margin:auto;color:var(--muted);font-size:17px;line-height:1.7}.creator{margin-top:23px;color:#c7bdd5;font-size:13px}.creator b{color:#d8b4fe}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:linear-gradient(145deg,#1b1724,#100e16);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 18px 60px #0004}.card h2{margin:0 0 8px;font-size:23px}.card p{color:var(--muted);line-height:1.55;margin:0 0 22px}.icon{width:44px;height:44px;border-radius:14px;background:#a78bfa20;display:grid;place-items:center;font-size:22px;margin-bottom:18px}
+.primary{background:linear-gradient(100deg,#8b5cf6,#b794f6);color:white;padding:13px 19px;border-radius:12px;font-weight:700;box-shadow:0 8px 25px #8b5cf633}.secondary{background:#ffffff0c;border:1px solid var(--line);padding:12px 17px;border-radius:12px;color:#e9e1f4}
+.status{display:flex;align-items:center;gap:9px;color:#bcb2ca;font-size:13px;margin:18px 0}.dot{width:8px;height:8px;border-radius:50%;background:#8b8495}.dot.on{background:#a78bfa;box-shadow:0 0 12px #a78bfa}
+.panel{display:none;margin-top:22px}.panel.show{display:block}.chatbox{height:300px;overflow:auto;background:#0d0b12;border:1px solid var(--line);border-radius:15px;padding:15px;margin:15px 0}.bubble{max-width:85%;padding:11px 14px;border-radius:14px;margin:9px 0;line-height:1.5;font-size:14px}.bot{background:#211a2e;color:#eee5ff}.user{background:#7046b8;margin-left:auto}.inputrow{display:flex;gap:9px}.inputrow input{flex:1;min-width:0;background:#0d0b12;border:1px solid var(--line);border-radius:12px;padding:13px;color:white;font:inherit;outline:none}.inputrow input:focus{border-color:#a78bfa}
+.vpncenter{text-align:center;padding:26px 0}.power{width:116px;height:116px;border-radius:50%;background:#a78bfa18;border:1px solid #a78bfa66;color:#d8b4fe;font-size:42px;box-shadow:0 0 55px #8b5cf622;margin:8px auto 20px}.power.connected{background:#a78bfa;color:#100b18}.small{font-size:12px;color:var(--muted);line-height:1.6}.features{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.tag{font-size:12px;color:#d5c8e7;border:1px solid var(--line);border-radius:30px;padding:8px 11px}
+footer{text-align:center;padding:25px;color:#766d82;font-size:12px;border-top:1px solid #ffffff10}
+@media(max-width:700px){header{padding:0 5%;height:68px}.navbtn{padding:9px 10px;font-size:13px}main{padding:28px 17px 55px}.grid{grid-template-columns:1fr}.hero{padding:35px 0}.card{padding:22px}h1{letter-spacing:-2px}}
+
+#support-fab{position:fixed;right:22px;bottom:22px;z-index:20;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#b99aff,#8054c9);box-shadow:0 8px 28px #0008;border:1px solid #d8b4fe88;font-size:23px}
+#support-pop{display:none;position:fixed;right:22px;bottom:88px;z-index:20;width:min(320px,calc(100vw - 36px));padding:19px;background:#191423;border:1px solid #72549b;border-radius:18px;box-shadow:0 16px 50px #000b}
+#support-pop.open{display:block}#support-pop h3{margin:0 25px 8px 0}#support-pop p{font-size:13px;line-height:1.55;color:#c2b7d1;margin:0 0 13px}
+#support-pop .close{position:absolute;right:12px;top:10px;background:transparent;color:#bdb1cc;font-size:20px}
+#support-pop .support-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#support-pop a{font-size:13px;color:#d8b4fe}
+
+</style>
+</head>
+<body>
+<header><div class="logo">AnykaVPNvezi<span>AI</span></div><nav><button class="navbtn active" data-target="home">Главная</button><button class="navbtn" data-target="ai">AI-чат</button><button class="navbtn" data-target="studio">AI Studio</button><button class="navbtn" data-target="vpn">VPN</button></nav></header>
+<main>
+<section id="home" class="panel show">
+ <div class="hero"><div class="eyebrow">Технологии нового поколения</div><h1><span class="gradient">AnykaVPNveziAI</span></h1><p class="subtitle">Твоё цифровое пространство, где искусственный интеллект встречается с идеей безопасного интернета.</p><div class="creator">Основательница — <b>ANASTEY VEZ</b></div></div>
+ <div class="grid">
+  <article class="card"><div class="icon">✦</div><h2>AI Assistant</h2><p>Умный помощник для идей, текстов, обучения и повседневных вопросов.</p><button class="primary" onclick="showPanel('ai')">Открыть AI →</button></article>
+  <article class="card"><div class="icon">◉</div><h2>Private VPN</h2><p>Концепция защищённого подключения и приватности в одном интерфейсе.</p><button class="primary" onclick="showPanel('vpn')">Открыть VPN →</button></article>
+  <article class="card"><div class="icon">🎨</div><h2>Anyka AI Studio</h2><p>Подготовка фото и видео по твоим текстовым идеям.</p><button class="primary" onclick="showPanel('studio')">Открыть AI Studio →</button></article>
+ </div>
+</section>
+<section id="ai" class="panel">
+ <div class="card"><div class="eyebrow">AnykaVPNveziAI intelligence</div><h2 style="margin-top:18px">Твой AI-ассистент ✨</h2><p>Напиши вопрос — демо-ассистент ответит прямо здесь.</p><div class="chatbox" id="chat"><div class="bubble bot">Привет! Я AI-помощник Anasteyvez. Чем могу помочь?</div></div><form class="inputrow" id="chatform"><input id="message" placeholder="Напиши сообщение..." autocomplete="off" required><button class="primary">Отправить</button></form><p class="small" style="margin-top:13px">Это демонстрационный чат. Для настоящей нейросети потребуется подключить AI API и сервер.</p></div>
+</section>
+
+<section id="studio" class="panel">
+ <div class="card">
+  <div class="eyebrow">Anyka AI Studio</div>
+  <h2 style="margin-top:18px">Создавай фото и видео с AI ✨</h2>
+  <p>Выбери формат и опиши, что хочешь получить.</p>
+  <div class="grid" style="margin:18px 0">
+   <button class="secondary" type="button" id="mode-image" style="padding:18px">🖼️ Создать фото</button>
+   <button class="secondary" type="button" id="mode-video" style="padding:18px">🎬 Создать видео</button>
+  </div>
+  <label for="creation-prompt" style="display:block;color:#d8b4fe;margin:14px 0 8px;font-weight:650">Описание результата</label>
+  <textarea id="creation-prompt" rows="4" placeholder="Например: фантастический фиолетовый город на закате, кинематографичный свет..." style="width:100%;resize:vertical;background:#0d0b12;border:1px solid var(--line);border-radius:12px;padding:14px;color:white;font:inherit"></textarea>
+  <div class="grid" style="margin-top:14px">
+   <div><label for="creation-style" class="small" style="display:block;margin-bottom:7px">Стиль</label><select id="creation-style" style="width:100%;background:#0d0b12;border:1px solid #594477;border-radius:12px;padding:13px;color:#fff;font:inherit"><option>Фотореализм</option><option>Аниме</option><option>3D / мультфильм</option><option>Фэнтези</option><option>Кинематографичный</option></select></div>
+   <div><label for="creation-format" class="small" style="display:block;margin-bottom:7px">Формат</label><select id="creation-format" style="width:100%;background:#0d0b12;border:1px solid #594477;border-radius:12px;padding:13px;color:#fff;font:inherit"><option>Квадратный</option><option>Вертикальный 9:16</option><option>Горизонтальный 16:9</option></select></div>
+  </div>
+  <div id="upload-wrap" style="display:none;margin-top:16px"><label for="image-upload" class="small" style="display:block;margin-bottom:7px">Фото для анимации (необязательно)</label><input id="image-upload" type="file" accept="image/*" style="max-width:100%;color:#d8b4fe"></div>
+  <div class="status"><span class="dot"></span><span id="studio-mode-label">Выбран режим: фото</span></div>
+  <button class="primary" id="generate-btn" type="button">Подготовить фото</button>
+  <div id="studio-result" class="card" style="margin-top:18px;padding:18px"><b>Студия готова к подключению</b><p class="small" style="margin:8px 0 0">Это пока интерфейс-подготовка. Настоящий генератор ещё не подключён; после подключения AI-сервиса здесь появятся готовые изображения и ролики.</p></div>
+  <p class="small" style="margin-top:16px">План: бесплатные генерации с дневным лимитом. Точное количество будет определено после выбора провайдера. Лимит должен проверяться на сервере, а не только в браузере.</p>
+ </div>
+</section>
+
+<section id="vpn" class="panel">
+ <div class="card"><div class="eyebrow">AnykaVPNveziAI private network</div>
+  <div class="vpncenter"><h2>Твой защищённый интернет</h2><p>Выбери сервер и тариф подписки</p>
+   <label for="server" style="display:block;color:#d8b4fe;margin:18px 0 9px;font-weight:650">Локация сервера</label>
+   <select id="server" style="width:min(100%,340px);background:#0d0b12;border:1px solid #594477;border-radius:12px;padding:13px;color:#fff;font:inherit">
+    <option>США</option><option>Франция</option><option>Германия</option><option>Нидерланды</option><option>Китай</option><option>Латвия</option>
+   </select>
+   <div style="margin-top:26px"><button class="power" id="power" aria-label="Переключить VPN">⏻</button></div>
+   <div id="vpnstatus" class="status" style="justify-content:center"><span class="dot"></span> Не подключено</div>
+   <button class="primary" id="vpnbutton">Подключить</button>
+  </div>
+  <h2 style="margin:25px 0 8px">Бесплатный доступ 💜</h2>
+  <p>Пользуйся сервисом бесплатно. Если захочешь поддержать развитие проекта, можешь оставить автору добровольный донат — сумма от 100 ₽ на твой выбор.</p>
+  <div class="card" style="padding:22px;margin-top:16px">
+   <div class="eyebrow">Поддержать автора</div>
+   <h2 style="font-size:28px;margin:14px 0">ANASTEY VEZ</h2>
+   <p>Любая поддержка помогает развивать AnykaVPNveziAI. Донат не обязателен и не влияет на доступ к бесплатным функциям.</p>
+   <label for="donation" style="display:block;color:#d8b4fe;margin:12px 0 8px;font-weight:650">Сумма доната (от 100 ₽)</label>
+   <div class="inputrow" style="max-width:420px"><input id="donation" type="number" min="100" step="1" value="100" placeholder="Введите сумму в рублях"><button class="primary" id="donatebutton">Перейти к переводу</button></div><p style="margin-top:12px"><a href="https://t.tb.ru/pm_short/zjunqwfryK" target="_blank" rel="noopener noreferrer" style="color:#d8b4fe">Открыть перевод через Т‑Банк ↗</a></p>
+   <p id="donatemessage" class="small" style="margin-top:13px">Выбери сумму — платёжная форма появится после подключения платёжного провайдера.</p>
+  </div>
+  <div class="features"><span class="tag">🇺🇸 США</span><span class="tag">🇫🇷 Франция</span><span class="tag">🇩🇪 Германия</span><span class="tag">🇳🇱 Нидерланды</span><span class="tag">🇨🇳 Китай</span><span class="tag">🇱🇻 Латвия</span></div>
+  <p class="small" style="margin-top:18px">Важно: это демонстрация тарифов и выбора сервера. Оплата пока не подключена, а переключатель не создаёт VPN-туннель и не меняет IP-адрес. Для запуска платного VPN нужны реальные серверы в выбранных странах, VPN-инфраструктура, безопасная авторизация, платёжный провайдер и система управления подписками.</p>
+ </div>
+</section>
+</main>
+<footer>© 2026 AnykaVPNveziAI · Основательница: ANASTEY VEZ</footer>
+
+<button id="support-fab" aria-label="Поддержать автора" title="Поддержать автора">💜</button>
+<div id="support-pop" role="dialog" aria-label="Поддержать автора">
+ <button class="close" id="support-close" aria-label="Закрыть">×</button>
+ <h3>Нравится AnykaVPNveziAI?</h3>
+ <p>Если захочешь, можешь добровольно поблагодарить основательницу. Донат необязателен и не открывает дополнительных функций.</p>
+ <div class="support-actions">
+  <button class="primary" id="support-open-donate">Поддержать от 100 ₽</button>
+  <button class="secondary" id="support-later">Не сейчас</button>
+ </div>
+ <p style="margin:12px 0 0;font-size:11px">Основательница: ANASTEY VEZ</p>
+</div>
+
+<script>
+function showPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show');document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.target===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showPanel(b.dataset.target)));
+const form=document.getElementById('chatform'),input=document.getElementById('message'),chat=document.getElementById('chat');
+form.addEventListener('submit',e=>{e.preventDefault();const text=input.value.trim();if(!text)return;addBubble(text,'user');input.value='';setTimeout(()=>addBubble('Я демо-версия AnykaVPNveziAI. Чтобы отвечать на любые вопросы с помощью настоящей нейросети, меня нужно подключить к AI API. ✨','bot'),450)});
+function addBubble(t,cls){const d=document.createElement('div');d.className='bubble '+cls;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+
+let studioMode='image';
+const modeImage=document.getElementById('mode-image'), modeVideo=document.getElementById('mode-video');
+function setStudioMode(mode){
+ studioMode=mode;
+ document.getElementById('studio-mode-label').textContent=mode==='image'?'Выбран режим: фото':'Выбран режим: видео';
+ modeImage.style.borderColor=mode==='image'?'#a78bfa':'var(--line)';
+ modeVideo.style.borderColor=mode==='video'?'#a78bfa':'var(--line)';
+ document.getElementById('upload-wrap').style.display=mode==='video'?'block':'none';
+ document.getElementById('generate-btn').textContent=mode==='image'?'Подготовить фото':'Подготовить видео';
+}
+modeImage.addEventListener('click',()=>setStudioMode('image'));
+modeVideo.addEventListener('click',()=>setStudioMode('video'));
+document.getElementById('generate-btn').addEventListener('click',()=>{
+ const prompt=document.getElementById('creation-prompt').value.trim();
+ const result=document.getElementById('studio-result');
+ if(!prompt){result.innerHTML='<b>Добавь описание</b><p class="small">Напиши, какое фото или видео хочешь создать.</p>';return;}
+ result.innerHTML='<b>Запрос подготовлен 💜</b><p class="small">Режим: '+(studioMode==='image'?'фото':'видео')+'. Стиль: '+document.getElementById('creation-style').value+'. Формат: '+document.getElementById('creation-format').value+'.</p><p class="small">Генерация пока не запущена: нужно подключить серверный AI-сервис. Не вводи сюда пароли или API-ключи.</p>';
+});
+
+let connected=false;function toggleVPN(){connected=!connected;document.getElementById('power').classList.toggle('connected',connected);document.getElementById('vpnstatus').innerHTML=connected?'<span class="dot on"></span> Демо: включено':'<span class="dot"></span> Не подключено';document.getElementById('vpnbutton').textContent=connected?'Отключить':'Подключить'}
+document.getElementById('power').addEventListener('click',toggleVPN);document.getElementById('vpnbutton').addEventListener('click',toggleVPN);
+document.querySelectorAll('.buy').forEach(b=>b.addEventListener('click',()=>{
+ document.getElementById('planmessage').textContent='Выбран тариф: '+b.dataset.plan+'. Для оплаты нужно подключить платёжную систему.';
+ document.querySelectorAll('.buy').forEach(x=>x.classList.remove('primary'));
+ b.classList.add('primary');
+}));
+
+const supportFab=document.getElementById('support-fab');
+const supportPop=document.getElementById('support-pop');
+const supportClose=document.getElementById('support-close');
+const supportLater=document.getElementById('support-later');
+function openSupport(){supportPop.classList.add('open');}
+function closeSupport(){supportPop.classList.remove('open');localStorage.setItem('anykaSupportLastShown',String(Date.now()));}
+supportFab.addEventListener('click',()=>supportPop.classList.toggle('open'));
+supportClose.addEventListener('click',closeSupport);
+supportLater.addEventListener('click',closeSupport);
+document.getElementById('support-open-donate').addEventListener('click',()=>{
+ closeSupport();showPanel('vpn');document.getElementById('donation').scrollIntoView({behavior:'smooth',block:'center'});
+});
+setTimeout(()=>{
+ const last=Number(localStorage.getItem('anykaSupportLastShown')||0);
+ const week=7*24*60*60*1000;
+ if(Date.now()-last>week)openSupport();
+},120000);
+
+</script>
+</body></html>
